@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ru" data-audience="bk-base" data-direction="" data-ku-course="ku-whopper-kino">
+<head>
+  <meta charset="UTF-8">
+  <!-- ═══════════════════════════════════════════════════════════════════════
+    ВОППЕР КИНО — курс на ДС KU (скелет: tools/new_course.py).
+    Тема курса (цвета и мотивы из «Концепция.pptx») — css/kino.css.
+
+    • data-ku-course на <html> — не трогать (ключ прогресса).
+    • Экраны: home → ch1 (соус Кимчи) → ch2 (Воппер Кино) → ch3 (упаковка) → ch4 (тренажёр) → finish.
+    • ВИДЕО БЛЮДА: глава 2, блок #dish-video — iframe bktube (16:9).
+    • Завершение курса — ТОЛЬКО кнопка [data-ku-complete] на финале.
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Воппер Кино</title>
+  <link rel="stylesheet" href="css/kuds.css">
+  <link rel="stylesheet" href="css/kino.css">
+</head>
+<body>
+
+<!-- Спрайт иконок (Lucide) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.5a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
+  <symbol id="i-squeeze" viewBox="0 0 24 24"><path d="M10.5 2h3l1 4h-5z"/><rect width="8" height="3" x="8" y="6" rx="1"/><path d="M7 9h10v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/><path d="M10 14h4"/></symbol>
+  <symbol id="i-burger" viewBox="0 0 24 24"><path d="M12 16H4a2 2 0 1 1 0-4h16a2 2 0 1 1 0 4h-4.25"/><path d="M5 12a2 2 0 0 1-2-2 9 7 0 0 1 18 0 2 2 0 0 1-2 2"/><path d="M5 16a2 2 0 0 0-2 2 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 2 2 0 0 0-2-2q0 0 0 0"/><path d="m6.67 12 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"/><circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="M3.29 7 12 12l8.71-5"/><path d="m7.5 4.27 9 5.15"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m15 19-3 3-3-3"/><path d="m19 9 3 3-3 3"/><path d="M2 12h20"/><path d="m5 9-3 3 3 3"/><path d="m9 5 3-3 3 3"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+</defs></svg>
+
+<!-- Конструктивистская композиция для заставок (по мотивам обложки «Группа крови») -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
+  <symbol id="i-garlic" viewBox="0 0 24 24"><path d="M12 2.5c.3 2.6-1 4-3.5 5.6C6.3 9.6 5 11.6 5 14.5A6.5 6.5 0 0 0 11.5 21h1A6.5 6.5 0 0 0 19 14.5c0-2.9-1.3-4.9-3.5-6.4C13 6.5 11.7 5.1 12 2.5z"/><path d="M12 8.5c-1.6 2.4-2.2 6.5-1 12.4"/><path d="M12 8.5c1.6 2.4 2.2 6.5 1 12.4"/></symbol>
+  <symbol id="i-chili" viewBox="0 0 24 24"><path d="M14.5 7.5c2.8-.3 5.2 1.6 4.4 5.6C17.8 18.4 12 21.5 4 21c4.2-2.2 6.3-6.2 7.4-10.3.5-1.8 1.4-3 3.1-3.2z"/><path d="M14.5 7.5c-.3-2.2.8-3.8 3-4.5"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="kino-art" viewBox="0 0 400 600">
+    <g transform="rotate(-16 200 300)">
+      <rect class="shadow" style="fill:var(--kino-shadow)" x="221" y="-120" width="16" height="860"/>
+      <rect class="beam" style="fill:var(--kino__red)" x="184.5" y="-120" width="7" height="860"/>
+    </g>
+    <circle class="disc" style="fill:var(--kino__black)" cx="232" cy="200" r="74"/>
+    <rect class="shadow" style="fill:var(--kino-shadow)" x="40" y="455.5" width="250" height="9" transform="rotate(-9 165 460)"/>
+    <rect class="beam" style="fill:var(--kino__red)" x="70" y="502" width="190" height="6" transform="rotate(-9 165 505)"/>
+  </symbol>
+</defs></svg>
+
+<!-- ═══ ШАПКА: прогресс-скайлайн ═══ -->
+<header class="ku-topbar">
+  <div class="ku-topbar__inner">
+    <span class="ku-topbar__brand"><svg class="ku-ico"><use href="#i-flame"/></svg> Воппер Кино</span>
+    <div class="ku-topbar__spacer"></div>
+    <span class="ku-progress__count" id="ku-course-count"></span>
+  </div>
+  <svg class="kino-skyline" id="kino-skyline" role="img" aria-label="Прогресс по странице"></svg>
+</header>
+
+<main data-ku-course-nav data-ku-chapters="ch1,ch2,ch3,ch4">
+
+  <!-- ═══ ОБЛОЖКА ═══ -->
+  <div class="ku-page active kino-home" id="ku-page-home">
+    <section class="kino-title kino-title--home ku-section">
+      <!-- Обложка: фигуры вписаны прямо в svg (не через <use>), чтобы длинные
+           полосы могли выйти за его рамку и дойти до низа страницы -->
+      <svg class="kino-art kino-title__art" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g transform="rotate(-16 200 300)">
+          <rect style="fill:var(--kino-shadow)" x="221" y="-120" width="16" height="3200"/>
+          <rect style="fill:var(--kino__red)" x="184.5" y="-120" width="7" height="3200"/>
+        </g>
+        <circle style="fill:var(--kino__black)" cx="232" cy="330" r="74"/>
+        <rect style="fill:var(--kino-shadow)" x="40" y="455.5" width="250" height="9" transform="rotate(-9 165 460)"/>
+        <rect style="fill:var(--kino__red)" x="70" y="502" width="190" height="6" transform="rotate(-9 165 505)"/>
+      </svg>
+      <img class="kino-title__burger" src="images/whopper-kino-cut.webp" alt="" aria-hidden="true">
+      <div class="ku-wrap">
+        <div class="kino-title__text">
+          <span class="ku-eyebrow">Новинка в меню</span>
+          <div class="ku-space m"></div>
+          <h1 class="ku-display">Воппер Кино</h1>
+          <div class="ku-space s"></div>
+          <div class="ku-row" style="gap:0.6em;flex-wrap:wrap">
+            <span class="kino-stencil tilt ku-h3">Новый соус</span>
+            <span class="kino-stencil dark ku-h3">Кимчи</span>
+          </div>
+          <div class="ku-space m"></div>
+          <p class="ku-lead">Воппер Кино — это классический Воппер с новым соусом Кимчи. В этом курсе ты узнаешь:</p>
+          <div class="ku-space s"></div>
+          <ul class="kino-learn">
+            <li><span class="kino-learn__ico"><svg class="ku-ico"><use href="#i-squeeze"/></svg></span>как работать с соусом</li>
+            <li><span class="kino-learn__ico"><svg class="ku-ico"><use href="#i-burger"/></svg></span>на каком этапе сборки Воппера нужно добавить соус Кимчи</li>
+            <li><span class="kino-learn__ico"><svg class="ku-ico"><use href="#i-box"/></svg></span>как упаковать готовый сэндвич</li>
+          </ul>
+          <div class="ku-space m"></div>
+          <p class="ku-small ku-soft" style="display:flex;align-items:center;gap:0.4em"><svg class="ku-ico s"><use href="#i-clock"/></svg> ~10 минут · 4 модуля</p>
+          <div class="ku-space m"></div>
+          <button class="ku-btn primary l" onclick="kuNavigate('ch1')">Начать <svg class="ku-ico arrow"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ku-section tight">
+      <div class="ku-wrap">
+        <h2 class="ku-h2">Модули</h2>
+        <div class="ku-space s"></div>
+        <div class="ku-stack s">
+          <button class="ku-card ku-chapter" id="ku-home-card-1" style="width:100%;text-align:left" onclick="kuNavigate('ch1')">
+            <span class="ku-lock-badge"><svg class="ku-ico s"><use href="#i-lock"/></svg></span>
+            <div class="ku-chapter__num">1</div>
+            <div class="ku-chapter__body"><h3>Соус Кимчи</h3><p>Инструменты для работы, подготовка и хранение соуса</p></div>
+          </button>
+          <button class="ku-card ku-chapter locked" id="ku-home-card-2" style="width:100%;text-align:left" onclick="kuNavigate('ch2')">
+            <span class="ku-lock-badge"><svg class="ku-ico s"><use href="#i-lock"/></svg></span>
+            <div class="ku-chapter__num">2</div>
+            <div class="ku-chapter__body"><h3>Воппер Кино</h3><p>История, вкус и видео о сэндвиче</p></div>
+          </button>
+          <button class="ku-card ku-chapter locked" id="ku-home-card-3" style="width:100%;text-align:left" onclick="kuNavigate('ch3')">
+            <span class="ku-lock-badge"><svg class="ku-ico s"><use href="#i-lock"/></svg></span>
+            <div class="ku-chapter__num">3</div>
+            <div class="ku-chapter__body"><h3>Упаковка</h3><p>Бумага аля-франц и 3D-модель кламшелла</p></div>
+          </button>
+          <button class="ku-card ku-chapter locked" id="ku-home-card-4" style="width:100%;text-align:left" onclick="kuNavigate('ch4')">
+            <span class="ku-lock-badge"><svg class="ku-ico s"><use href="#i-lock"/></svg></span>
+            <div class="ku-chapter__num">4</div>
+            <div class="ku-chapter__body"><h3>Тренажёр</h3><p>Собери Воппер Кино и выбери для него упаковку</p></div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ МОДУЛЬ 1 · СОУС КИМЧИ ═══ -->
+  <div class="ku-page" id="ku-page-ch1">
+    <section class="kino-title compact ku-section tight">
+      <svg class="kino-art kino-title__art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kino-art"/></svg>
+      <div class="ku-wrap">
+        <div class="kino-title__text">
+          <button class="ku-btn ghost" onclick="kuNavigate('home')"><svg class="ku-ico"><use href="#i-home"/></svg> К оглавлению</button>
+          <div class="ku-space m"></div>
+          <span class="ku-eyebrow">Модуль 1</span>
+          <div class="ku-space s"></div>
+          <h2 class="ku-h1"><span class="kino-stencil">Соус Кимчи</span></h2>
+          <div class="ku-space s"></div>
+          <p class="ku-lead">В состав Воппер Кино входит новый соус — Кимчи. В этом модуле ты узнаешь, как с ним работать.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ku-section tight">
+      <div class="ku-wrap">
+
+        <!-- ИНТЕРАКТИВНАЯ КАРТОЧКА СОУСА -->
+        <div class="sauce-card ku-reveal" id="sauce-card" data-ku-id="ch1-sauce-card">
+
+          <div class="sauce-card__media">
+            <!-- Клик по фото — крупно этикетка маркировки. Точка зума (--zx/--zy) = центр этикетки на фото -->
+            <button class="zoom" id="zoom" style="--zx:50%;--zy:45%" aria-pressed="false" aria-label="Приблизить этикетку маркировки">
+              <img src="images/sauce-squeezer.jpg" alt="Сквизер с соусом Кимчи, этикеткой маркировки и розовым стикером «Кимчи»">
+              <span class="zoom__ring" aria-hidden="true"></span>
+              <span class="zoom__tag kino-stencil">Кимчи</span>
+              <span class="zoom__hint"><svg class="ku-ico s"><use href="#i-search"/></svg> <span class="zoom__hint-in">Нажми, чтобы рассмотреть этикетку</span><span class="zoom__hint-out">Нажми, чтобы отдалить</span></span>
+            </button>
+          </div>
+
+          <div class="sauce-card__body">
+            <div class="sauce-tabs" role="tablist" aria-label="Соус Кимчи">
+              <button class="sauce-tab" role="tab" id="tab-tool" aria-controls="panel-tool" aria-selected="true"><span class="seen"></span><svg class="ku-ico"><use href="#i-squeeze"/></svg>Инструмент</button>
+              <button class="sauce-tab" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" tabindex="-1"><span class="seen"></span><svg class="ku-ico"><use href="#i-clock"/></svg>Хранение</button>
+              <button class="sauce-tab" role="tab" id="tab-prep" aria-controls="panel-prep" aria-selected="false" tabindex="-1"><span class="seen"></span><svg class="ku-ico"><use href="#i-clipboard"/></svg>Подготовка</button>
+              <button class="sauce-tab" role="tab" id="tab-dose" aria-controls="panel-dose" aria-selected="false" tabindex="-1"><span class="seen"></span><svg class="ku-ico"><use href="#i-target"/></svg>В блюдо</button>
+            </div>
+
+            <!-- Инструмент -->
+            <div class="sauce-panel" role="tabpanel" id="panel-tool" aria-labelledby="tab-tool">
+              <h3>Какой инструмент использовать?</h3>
+              <div class="fact">
+                <svg class="ku-ico l"><use href="#i-squeeze"/></svg>
+                <div><b>Сквизер с широким носиком</b><span>Нажми на фото, чтобы рассмотреть этикетку маркировки</span></div>
+              </div>
+              <div class="fact">
+                <span class="kimchi-sticker" aria-hidden="true">Кимчи</span>
+                <div><b>Стикер с названием соуса</b><span>Рекомендуем наклеить на сквизер розовый стикер «Кимчи», чтобы сотрудники не спутали соус с кетчупом</span></div>
+              </div>
+            </div>
+
+            <!-- Хранение -->
+            <div class="sauce-panel" role="tabpanel" id="panel-store" aria-labelledby="tab-store" hidden>
+              <h3>Сколько хранится?</h3>
+              <p>Срок зависит от места и температуры хранения:</p>
+              <div class="timers">
+                <div class="timer">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="track" cx="50" cy="50" r="40"/>
+                    <g class="days"></g>
+                    <text class="num" x="50" y="53" text-anchor="middle">72</text>
+                    <text class="unit" x="50" y="66" text-anchor="middle">ЧАСА</text>
+                  </svg>
+                  <div>
+                    <div class="timer__where">В закрытом сливсе</div>
+                    <div class="timer__how">в холодильной камере · 3 суток</div>
+                  </div>
+                </div>
+                <div class="timer">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="track" cx="50" cy="50" r="40"/>
+                    <circle class="arc" data-frac="1" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"/>
+                    <text class="num" x="50" y="53" text-anchor="middle">24</text>
+                    <text class="unit" x="50" y="66" text-anchor="middle">ЧАСА</text>
+                  </svg>
+                  <div>
+                    <div class="timer__where">В сквизере</div>
+                    <div class="timer__how">в холодильной камере</div>
+                  </div>
+                </div>
+                <div class="timer">
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <circle class="track" cx="50" cy="50" r="40"/>
+                    <circle class="arc" data-frac="0.9583" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"/>
+                    <circle class="arc hold" data-frac="0.0417" data-delay="900" cx="50" cy="50" r="40" transform="rotate(255 50 50)"/>
+                    <text class="num" x="50" y="53" text-anchor="middle">24</text>
+                    <text class="unit" x="50" y="66" text-anchor="middle">ЧАСА</text>
+                  </svg>
+                  <div>
+                    <div class="timer__where">В сквизере</div>
+                    <div class="timer__how">при комнатной температуре: 23 ч + <b>1 ч выдержки</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="legend-row"><span><i class="k"></i>хранение</span><span><i class="r"></i>выдержка — входит в 24 часа</span></div>
+            </div>
+
+            <!-- Подготовка -->
+            <div class="sauce-panel" role="tabpanel" id="panel-prep" aria-labelledby="tab-prep" hidden>
+              <h3>Как подготовить соус к работе?</h3>
+              <p>Правила подготовки соуса такие же, как и для других соусов — следуй стандартам качества продукции.</p>
+              <ol class="prep-steps">
+                <li>Перелей соус из сливса в сквизер</li>
+                <li>Промаркируй сроком хранения</li>
+                <li>Помести на хранение</li>
+              </ol>
+              <div class="safety">
+                <svg class="ku-ico l"><use href="#i-shield"/></svg>
+                <p>Уделяй особое внимание подготовке и маркировке соуса: это влияет на <b>безопасность</b>, <b>качество</b> и <b>вкус</b> блюда.</p>
+              </div>
+              <div class="fact">
+                <svg class="ku-ico l"><use href="#i-alert"/></svg>
+                <div><b>Есть сложности или вопросы?</b><span>Смотри алерт «Маркировка продукта сроком годности»</span></div>
+              </div>
+            </div>
+
+            <!-- В блюдо -->
+            <div class="sauce-panel" role="tabpanel" id="panel-dose" aria-labelledby="tab-dose" hidden>
+              <h3>Сколько добавлять?</h3>
+              <p>Следуй стандартам сборки Воппера и добавляй соус Кимчи в Воппер Кино так:</p>
+              <div class="dose" id="dose">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="bun" cx="60" cy="60" r="52"/>
+                  <path class="spiral" id="dose-spiral" d=""/>
+                </svg>
+                <div class="dose__nums">
+                  <div class="dose__num"><b>14 г</b><span>соуса Кимчи</span></div>
+                  <div class="dose__num"><b>3</b><span>оборота</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sauce-card__status" id="sauce-status">
+              <svg class="ku-ico s"><use href="#i-check"/></svg>
+              <span>Изучено разделов: <b id="sauce-count">1</b> из 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ku-section tight" style="padding-top:0">
+      <div class="ku-wrap">
+        <!-- Тест: ответы не подсвечиваются сразу. Проверка по кнопке; вопросы с ошибкой
+             подсвечиваются и отвечаются заново (скрипт внизу, не автотест kuds.js) -->
+        <div class="ku-exercise ku-reveal kino-gate is-locked kino-test" id="ch1-quiz" data-ku-id="ch1-quiz">
+          <div class="ku-exercise__label">Проверь себя</div>
+          <p class="ku-small ku-soft">Ответь на все вопросы и нажми «Проверить», чтобы перейти к следующему модулю.</p>
+          <div class="kino-gate__lock" role="note">
+            <svg class="ku-ico l"><use href="#i-lock"/></svg>
+            <span>Вопросы откроются, когда изучишь все 4 раздела карточки соуса</span>
+          </div>
+          <div class="ku-space s"></div>
+          <div class="ku-stack m kino-gate__body" inert>
+            <div class="ku-quiz-q">
+              <div class="ku-quiz-q__text">Сколько хранится соус Кимчи в сквизере при комнатной температуре?</div>
+              <div class="ku-choices">
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 24 часа, не включая час выдержки</button>
+                <button class="ku-choice" data-ok="1" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 24 часа, включая час выдержки</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 72 часа, включая час выдержки</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 48 часов, не включая час выдержки</button>
+              </div>
+            </div>
+            <div class="ku-quiz-q">
+              <div class="ku-quiz-q__text">Сколько граммов и оборотов соуса Кимчи наносится в Воппер Кино?</div>
+              <div class="ku-choices">
+                <button class="ku-choice" data-ok="1" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 14 граммов и 3 оборота</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 15 граммов и 3 оборота</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 14 граммов и 2,5 оборота</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> 15 граммов и 2,5 оборота</button>
+              </div>
+            </div>
+            <div class="ku-quiz-q">
+              <div class="ku-quiz-q__text">Какой инструмент будешь использовать для добавления соуса Кимчи в Воппер Кино?</div>
+              <div class="ku-choices">
+                <button class="ku-choice" data-ok="1" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> Сквизер с широким носиком</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> Сквизер с узким носиком</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> Пистолет-дозатор</button>
+                <button class="ku-choice" data-ok="0" aria-pressed="false"><span class="ku-choice__marker"><svg class="ku-ico s"><use href="#i-check"/></svg></span> Любой свободный сквизер</button>
+              </div>
+            </div>
+            <button class="ku-btn primary s" id="ch1-check" type="button"><svg class="ku-ico"><use href="#i-check"/></svg> Проверить</button>
+          </div>
+          <div class="ku-feedback" id="fb-ch1"></div>
+        </div>
+
+        <div class="next-row" style="margin-top:var(--ku-space-l);display:flex;justify-content:center">
+          <button class="ku-btn primary l" id="ch1-next" disabled onclick="kuNavigate('ch2')">Дальше <svg class="ku-ico arrow"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ МОДУЛЬ 2 · ВОППЕР КИНО ═══ -->
+  <div class="ku-page" id="ku-page-ch2">
+    <section class="kino-title compact ku-section tight">
+      <svg class="kino-art kino-title__art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kino-art"/></svg>
+      <div class="ku-wrap">
+        <div class="kino-title__text">
+          <button class="ku-btn ghost" onclick="kuNavigate('home')"><svg class="ku-ico"><use href="#i-home"/></svg> К оглавлению</button>
+          <div class="ku-space m"></div>
+          <span class="ku-eyebrow">Модуль 2</span>
+          <div class="ku-space s"></div>
+          <h2 class="ku-h1"><span class="kino-stencil">Воппер Кино</span></h2>
+          <div class="ku-space s"></div>
+          <p class="ku-lead">Узнай историю нового сэндвича, каким он будет на вкус, и посмотри видео о нём.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ku-section tight">
+      <div class="ku-wrap">
+
+        <!-- История: почему «Кино» и почему Кимчи — три плашки, появляются по очереди -->
+        <div class="kino-story">
+          <div class="kino-story__item ku-reveal" style="--d:0"><span class="kino-story__ico"><svg class="ku-ico"><use href="#i-music"/></svg></span><p>Новинка Воппер Кино — часть промо с наследием Виктора Цоя и группы «КИНО».</p></div>
+          <div class="kino-story__item ku-reveal" style="--d:2"><span class="kino-story__ico"><svg class="ku-ico"><use href="#i-heart"/></svg></span><p>Виктор Цой был корейцем по происхождению, и корейская культура — часть его личной истории, которую мы хотели передать.</p></div>
+          <div class="kino-story__item accent ku-reveal" style="--d:4"><span class="kino-story__ico"><svg class="ku-ico"><use href="#i-ticket"/></svg></span><p>Это способ рассказать о музыканте через вкус, а не только через афишу.</p></div>
+        </div>
+        <div class="ku-space l"></div>
+
+        <!-- ВИДЕО БЛЮДА (горизонтальное, 16:9) — bktube -->
+        <div class="kino-video ku-reveal" id="dish-video">
+          <iframe title="Воппер Кино" width="100%" height="100%" src="https://bktube.burgerkingrus.ru/videos/embed/1L7j7bsQ3X9iQrdJWbxAJk?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe>
+        </div>
+        <div class="ku-space l"></div>
+
+        <!-- Вкус: состав соуса плашками + «гриль × соус» -->
+        <section class="kino-taste" aria-labelledby="taste-h">
+          <h3 class="ku-h2 ku-reveal" id="taste-h">Каким будет сэндвич на вкус?</h3>
+          <div class="ku-space s"></div>
+          <p class="ku-lead ku-reveal">Легендарный Воппер с соусом Кимчи — вкус, который сразу переносит в Корею.</p>
+          <div class="ku-space m"></div>
+          <p class="kino-taste__label ku-reveal">Соус ярко пряно-острый:</p>
+          <div class="kino-notes">
+            <div class="kino-note hot ku-reveal" style="--d:1"><svg class="ku-ico"><use href="#i-garlic"/></svg><b>Чеснок</b></div>
+            <div class="kino-note hot ku-reveal" style="--d:2"><svg class="ku-ico"><use href="#i-chili"/></svg><b>Красный перец</b></div>
+            <div class="kino-note hot ku-reveal" style="--d:3"><svg class="ku-ico"><use href="#i-sprout"/></svg><b>Имбирь</b></div>
+            <div class="kino-note soft ku-reveal" style="--d:4"><svg class="ku-ico"><use href="#i-drop"/></svg><b>Лёгкая сладость</b><small>смягчает остроту и не даёт ей жечь</small></div>
+          </div>
+          <div class="ku-space m"></div>
+          <blockquote class="kino-taste__quote ku-reveal">Такой вкус знаком всем, кто пробовал корейскую еду — яркий, насыщенный, с характером.</blockquote>
+          <div class="ku-space m"></div>
+          <p class="kino-taste__label ku-reveal">Он работает в паре с говядиной:</p>
+          <div class="kino-pair ku-reveal">
+            <div class="kino-pair__item"><svg class="ku-ico"><use href="#i-flame"/></svg><b>Дым от гриля</b></div>
+            <div class="kino-pair__op" aria-hidden="true">×</div>
+            <div class="kino-pair__item red"><svg class="ku-ico"><use href="#i-squeeze"/></svg><b>Яркость соуса</b></div>
+            <p class="kino-pair__sum">усиливают друг друга</p>
+          </div>
+        </section>
+        <div class="ku-space l"></div>
+
+        <h3 class="ku-h3 ku-reveal">Главное</h3>
+        <div class="ku-space s"></div>
+        <div class="formula ku-reveal">
+          <div class="formula__item">Сборка Воппера<small>по стандартам</small></div>
+          <div class="formula__item new">Соус Кимчи<small>14 г в 3 оборота</small></div>
+          <div class="formula__op" aria-hidden="true">=</div>
+          <div class="formula__item result">Воппер Кино<small>новый сэндвич</small></div>
+        </div>
+
+        <div class="next-row" style="margin-top:var(--ku-space-l);display:flex;justify-content:center">
+          <button class="ku-btn primary l" onclick="kuNavigate('ch3')">Дальше <svg class="ku-ico arrow"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ МОДУЛЬ 3 · УПАКОВКА ═══ -->
+  <div class="ku-page" id="ku-page-ch3">
+    <section class="kino-title compact ku-section tight">
+      <svg class="kino-art kino-title__art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kino-art"/></svg>
+      <div class="ku-wrap">
+        <div class="kino-title__text">
+          <button class="ku-btn ghost" onclick="kuNavigate('home')"><svg class="ku-ico"><use href="#i-home"/></svg> К оглавлению</button>
+          <div class="ku-space m"></div>
+          <span class="ku-eyebrow"><svg class="ku-ico s"><use href="#i-box"/></svg> Модуль 3</span>
+          <div class="ku-space s"></div>
+          <h2 class="ku-h1"><span class="kino-stencil">Упаковка</span></h2>
+          <div class="ku-space s"></div>
+          <p class="ku-lead">Сначала — бумага аля-франц, как у классического Воппера. Потом — кламшелл с новым дизайном.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ku-section tight">
+      <div class="ku-wrap">
+
+        <div class="pack-grid">
+        <!-- Бумага аля-франц: текстовая плашка + видео по кнопке -->
+        <div class="pack-paper ku-reveal">
+          <span class="kino-stencil">Бумага аля-франц</span>
+          <p>Воппер Кино упаковывается в бумагу методом аля-франц — <b>точно так же, как классический Воппер и Вкусы</b>.</p>
+          <button class="ku-btn secondary" onclick="kuOpenModal('modal-paper')"><svg class="ku-ico"><use href="#i-play"/></svg> Как завернуть в бумагу — видео</button>
+        </div>
+
+        <div>
+        <!-- Кламшелл Воппер Кино: 3D-модель pack3d/clamshell.bin (геометрия кламшелла),
+             принт — pack3d/clamshell.jpg (Blender: packs.blend, коллекция Kino_Clamshell),
+             запасной рендер — clamshell-still.jpg. -->
+        <h3 class="ku-h3 ku-reveal">Кламшелл с новым дизайном</h3>
+        <div class="ku-space xs"></div>
+        <p class="ku-soft ku-reveal">Покрути модель и рассмотри упаковку со всех сторон — так ты сразу узнаешь её на станции.</p>
+        <div class="ku-space s"></div>
+        <div class="ku-card pad-l ku-reveal" id="pack3d">
+          <div class="ku-row between">
+            <span class="kino-stencil dark">Воппер Кино</span>
+            <button class="ku-btn ghost" type="button" id="pack3d-reset"><svg class="ku-ico"><use href="#i-reset"/></svg> Сбросить вид</button>
+          </div>
+          <div class="ku-space s"></div>
+          <div class="ku-viewer">
+            <canvas class="ku-viewer__canvas" id="pack3d-canvas" aria-label="3D-модель кламшелла Воппер Кино. Тяни, чтобы повернуть"></canvas>
+            <img class="ku-viewer__still" id="pack3d-still" src="pack3d/clamshell-still.jpg" alt="Кламшелл Воппер Кино" hidden>
+            <div class="ku-viewer__load" id="pack3d-load">Загружаю модель…</div>
+          </div>
+          <div class="ku-space s"></div>
+          <p class="ku-caption" id="pack3d-hint"><svg class="ku-ico s"><use href="#i-move"/></svg> Тяни мышкой или пальцем, чтобы повернуть. Колесо или два пальца — приблизить.</p>
+        </div>
+        </div>
+        </div>
+
+        <div class="next-row" style="margin-top:var(--ku-space-l);display:flex;justify-content:center">
+          <button class="ku-btn primary l" onclick="kuNavigate('ch4')">Дальше <svg class="ku-ico arrow"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ МОДУЛЬ 4 · ТРЕНАЖЁР ═══ -->
+  <div class="ku-page" id="ku-page-ch4">
+    <section class="kino-title compact ku-section tight">
+      <svg class="kino-art kino-title__art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kino-art"/></svg>
+      <div class="ku-wrap">
+        <div class="kino-title__text">
+          <button class="ku-btn ghost" onclick="kuNavigate('home')"><svg class="ku-ico"><use href="#i-home"/></svg> К оглавлению</button>
+          <div class="ku-space m"></div>
+          <span class="ku-eyebrow">Модуль 4</span>
+          <div class="ku-space s"></div>
+          <h2 class="ku-h1"><span class="kino-stencil">Тренажёр</span></h2>
+          <div class="ku-space s"></div>
+          <p class="ku-lead">Собери Воппер Кино в правильном порядке и упакуй его в нужный кламшелл.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ku-section tight">
+      <div class="ku-wrap">
+
+        <!-- Задание 1: станция сборки. Механика — из игры «Собери Воппер» курса
+             «Воппер Чёрный Ниндзя» (перетаскивание или тап, вставка между слоями,
+             красные неверные слои + разбор, раунд на время). По правкам: собираем
+             как на станции — верхняя булочка, нижняя булочка, соединить.
+             Логика — скрипт тренажёра внизу, вид — css/kino.css «Станция сборки». -->
+        <div class="ku-exercise ku-reveal" id="asm" data-ku-id="ch4-assembly">
+          <div class="ku-exercise__label">Задание 1 · Собери Воппер Кино</div>
+          <div class="ku-space xs"></div>
+          <div class="asm-head">
+            <div class="asm-steps" id="asm-rounds">
+              <span class="asm-pill active" data-step="0"><b>1</b> Верхняя булочка</span>
+              <span class="asm-pill" data-step="1"><b>2</b> Нижняя булочка</span>
+              <span class="asm-pill" data-step="2"><b>3</b> Соедини</span>
+              <span class="asm-pill" data-step="3"><svg class="ku-ico s"><use href="#i-clock"/></svg> На время</span>
+            </div>
+            <span class="asm-timer" id="asm-timer" hidden><svg class="ku-ico s"><use href="#i-clock"/></svg> <span>0:45</span></span>
+          </div>
+          <div class="ku-space s"></div>
+          <p class="asm-task" id="asm-instr"></p>
+          <div class="ku-space s"></div>
+
+          <div class="asm-station" id="asm-station">
+            <section class="asm-board" id="asm-board-0" aria-label="Верхняя булочка">
+              <header class="asm-board__head"><span class="asm-board__name">Верхняя булочка</span><span class="asm-board__state"></span></header>
+              <div class="asm-board__stack" id="asm-stack-0"></div>
+            </section>
+            <section class="asm-board" id="asm-board-1" aria-label="Нижняя булочка">
+              <header class="asm-board__head"><span class="asm-board__name">Нижняя булочка</span><span class="asm-board__state"></span></header>
+              <div class="asm-board__stack" id="asm-stack-1"></div>
+            </section>
+            <div class="asm-result" id="asm-result" hidden></div>
+          </div>
+
+          <div class="asm-tray" id="asm-tray">
+            <div class="asm-tray__head">Ингредиенты <span>— перетащи на булочку или просто нажми</span></div>
+            <div class="asm-tray__grid" id="asm-pool"></div>
+          </div>
+
+          <div class="asm-controls">
+            <button class="ku-btn ghost s" type="button" id="asm-reset"><svg class="ku-ico"><use href="#i-refresh"/></svg> Сбросить</button>
+            <button class="ku-btn primary s" type="button" id="asm-check"><svg class="ku-ico"><use href="#i-check"/></svg> Проверить</button>
+            <button class="ku-btn primary s" type="button" id="asm-join" hidden><svg class="ku-ico"><use href="#i-burger"/></svg> Соединить</button>
+            <button class="ku-btn primary s" type="button" id="asm-start" hidden><svg class="ku-ico"><use href="#i-play"/></svg> Старт на время</button>
+          </div>
+          <div class="ku-feedback" id="fb-asm"></div>
+        </div>
+        <div class="ku-space l"></div>
+
+        <!-- Задание 2: выбор упаковки. Рендеры — Blender packs.blend (коллекции
+             Clamshell / Chicken_Clamshell / Kino_Clamshell) → images/boxes/ -->
+        <div class="ku-exercise ku-reveal" id="pick-box" data-ku-id="ch4-pack" hidden>
+          <div class="ku-exercise__label">Задание 2 · Упакуй сэндвич</div>
+          <div class="ku-space xs"></div>
+          <p>Воппер Кино готов. Нажми на кламшелл, в который его нужно упаковать.</p>
+          <div class="ku-space s"></div>
+          <div class="boxes" id="boxes">
+            <button class="box-card" type="button" data-ok="0" data-name="Воппер"><img src="images/boxes/box-whopper.jpg" alt="Кламшелл 1"><span class="box-card__name">Воппер</span></button>
+            <button class="box-card" type="button" data-ok="1" data-name="Воппер Кино"><img src="images/boxes/box-kino.jpg" alt="Кламшелл 2"><span class="box-card__name">Воппер Кино</span></button>
+            <button class="box-card" type="button" data-ok="0" data-name="Воппер куриный"><img src="images/boxes/box-chicken.jpg" alt="Кламшелл 3"><span class="box-card__name">Воппер куриный</span></button>
+          </div>
+          <div class="ku-feedback" id="fb-box"></div>
+        </div>
+
+        <div class="next-row" style="margin-top:var(--ku-space-l);display:flex;flex-direction:column;align-items:center;gap:var(--ku-space-xs)">
+          <button class="ku-btn primary l" id="ch4-next" disabled onclick="kuNavigate('finish')">К завершению <svg class="ku-ico arrow"><use href="#i-right"/></svg></button>
+          <p class="ku-caption" id="ch4-hint">Сначала собери Воппер Кино, затем выбери упаковку.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ ФИНАЛ ═══ -->
+  <div class="ku-page" id="ku-page-finish">
+    <section class="kino-title ku-section">
+      <svg class="kino-art kino-title__art" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#kino-art"/></svg>
+      <div class="ku-wrap">
+        <div class="kino-title__text">
+          <span class="ku-eyebrow"><svg class="ku-ico s"><use href="#i-trophy"/></svg> Финал</span>
+          <div class="ku-space m"></div>
+          <h2 class="ku-h1"><span class="kino-stencil">Курс пройден!</span></h2>
+          <div class="ku-space m"></div>
+          <p class="ku-lead">Теперь ты знаешь, как работать с соусом Кимчи, чем Воппер Кино отличается от классического Воппера и как его упаковывать.</p>
+          <div class="ku-space m"></div>
+          <button class="ku-btn primary l" data-ku-complete>
+            <svg class="ku-ico"><use href="#i-check"/></svg> Завершить курс
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- Видео: упаковка в бумагу аля-франц (16:9) — bktube -->
+<div class="ku-modal-overlay" id="modal-paper">
+  <div class="ku-modal kino-modal" role="dialog" aria-modal="true" aria-labelledby="modal-paper-t">
+    <button class="ku-modal__close" data-ku-modal-close aria-label="Закрыть"><svg class="ku-ico"><use href="#i-x"/></svg></button>
+    <h3 class="ku-h4" id="modal-paper-t">Упаковка в бумагу аля-франц</h3>
+    <div class="ku-space s"></div>
+    <div class="kino-video" id="paper-video">
+      <iframe title="ala-france" width="100%" height="100%" src="https://bktube.burgerkingrus.ru/videos/embed/qzgPjguu4kPPS5FFhppoJR?title=0&amp;warningTitle=0&amp;peertubeLink=0&amp;p2p=0" allow="fullscreen" sandbox="allow-same-origin allow-scripts allow-popups allow-forms" style="border: 0px; position: absolute; inset: 0px;"></iframe>
+    </div>
+  </div>
+</div>
+
+<script src="js/ku-scorm.js"></script>
+<script src="js/kuds.js"></script>
+<script>
+/* ═══ Воппер Кино: скайлайн-прогресс, карточка соуса, проверки ═══ */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  /* — Скайлайн в шапке: окна загораются слева направо по мере листания страницы — */
+  const sky = document.getElementById("kino-skyline");
+  const SKY_H = 30;
+  let wins = [], houses = [];
+  function buildSkyline() {
+    const W = Math.max(320, sky.clientWidth);
+    sky.setAttribute("viewBox", `0 0 ${W} ${SKY_H}`);
+    sky.textContent = "";
+    wins = []; houses = [];
+    let seed = 7;
+    const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let x = 0; x < W;) {
+      const w = 11 + Math.round(rnd() * 3) * 4;            // 11…23 px: узкие «башни»
+      const h = 14 + Math.round(rnd() * 16);              // 14…30 px
+      const house = el("rect", { x, y: SKY_H - h, width: w, height: h, class: "b" });
+      sky.appendChild(house);
+      houses.push({ el: house, x1: x + w });
+      for (let wx = x + 3; wx + 3 <= x + w - 2; wx += 5)
+        for (let wy = SKY_H - h + 3; wy + 3 <= SKY_H - 2; wy += 5) {
+          const win = el("rect", { x: wx, y: wy, width: 2.5, height: 2.5, class: "w" });
+          win.style.setProperty("--wd", Math.round(rnd() * 500) + "ms");  // загораются вразнобой, не разом
+          sky.appendChild(win);
+          if (rnd() < 0.38) continue;                       // часть окон так и не загорится
+          wins.push({ el: win, x: wx + rnd() * 10 });      // разброс — загораются вразнобой
+        }
+      x += w + 2;
+    }
+    wins.sort((a, b) => a.x - b.x);
+    lit = 0;
+    updateSkyline();
+  }
+  /* Окна следуют за прокруткой в обе стороны. Чтобы граница не мигала от
+     дрожания колеса / инерции, гасим с запасом: только когда прогресс ушёл
+     назад больше чем на HYST окон. Загораются — сразу. Сброс — при смене модуля. */
+  let lit = 0, raf = 0;
+  function updateSkyline() {
+    raf = 0;
+    if (!wins.length) return;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max <= 4 ? 1 : Math.min(1, Math.max(0, scrollY / max));
+    const n = Math.round(p * wins.length);
+    const HYST = Math.max(3, Math.round(wins.length * 0.02));
+    if (n > lit) for (let i = lit; i < n; i++) wins[i].el.classList.add("on");
+    else if (n < lit - HYST || (n === 0 && lit > 0)) for (let i = n; i < lit; i++) wins[i].el.classList.remove("on");
+    else return;
+    lit = n;
+    const edge = n ? wins[n - 1].x : -1;
+    houses.forEach(h => h.el.classList.toggle("on", h.x1 <= edge + 4));
+  }
+  function resetSkyline() {
+    sky.classList.add("is-reset");                       // гасим мгновенно, без анимации
+    wins.forEach(w => w.el.classList.remove("on"));
+    houses.forEach(h => h.el.classList.remove("on"));
+    lit = 0;
+    void sky.getBoundingClientRect();
+    sky.classList.remove("is-reset");
+  }
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(updateSkyline); }, { passive: true });
+  let rt;
+  addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(buildSkyline, 150); });
+  const navigate = window.kuNavigate;
+  window.kuNavigate = function (id) {
+    navigate(id);
+    resetSkyline();
+    setTimeout(updateSkyline, 80);
+    document.dispatchEvent(new CustomEvent("ku:page", { detail: id }));
+  };
+  buildSkyline();
+
+  /* — Фото сквизера: клик — крупно этикетка — */
+  const zoom = document.getElementById("zoom");
+  zoom.addEventListener("click", () => {
+    const on = zoom.getAttribute("aria-pressed") !== "true";
+    zoom.setAttribute("aria-pressed", on);
+    zoom.setAttribute("aria-label", on ? "Отдалить фото" : "Приблизить этикетку маркировки");
+  });
+
+  /* — Вкладки карточки соуса — */
+  const card = document.getElementById("sauce-card");
+  const tabs = [...card.querySelectorAll(".sauce-tab")];
+  const seen = new Set();
+  function openTab(tab, focus) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(t.getAttribute("aria-controls"));
+      p.hidden = !on;
+      if (on) { p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
+    });
+    if (focus) tab.focus();
+    tab.classList.add("done");
+    seen.add(tab.id);
+    if (tab.id === "tab-store") playTimers();
+    if (tab.id === "tab-dose") playDose(); else stopDose();
+    updateStatus();
+  }
+  function updateStatus(restored) {
+    const n = restored ? tabs.length : seen.size;
+    const st = document.getElementById("sauce-status");
+    if (st.classList.contains("is-done")) return;
+    document.getElementById("sauce-count").textContent = n;
+    if (n < tabs.length) return;
+    st.classList.add("is-done");
+    st.lastElementChild.innerHTML = "<b>Карточка изучена</b> — вопросы ниже открыты";
+    unlockQuiz();
+    if (!restored && window.KU) KU.progress.markDone("ch1-sauce-card");
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => openTab(t));
+    t.addEventListener("keydown", (e) => {
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); openTab(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* — Тест модуля 1: открыт только после всех 4 разделов; «Дальше» — после теста.
+       Выбор не подсвечивается сразу: проверка по кнопке, ошибочные вопросы
+       подсвечиваются и отвечаются заново — */
+  const quiz1 = document.getElementById("ch1-quiz");
+  const next1 = document.getElementById("ch1-next");
+  const qs1 = [...quiz1.querySelectorAll(".ku-quiz-q")];
+  const fb1 = document.getElementById("fb-ch1");
+  function unlockQuiz() {
+    quiz1.classList.remove("is-locked");
+    quiz1.querySelector(".kino-gate__body").removeAttribute("inert");
+  }
+  quiz1.addEventListener("click", (e) => {
+    const b = e.target.closest(".ku-choice");
+    if (!b) return;
+    e.stopPropagation();                                 // не отдаём клик автотесту kuds.js
+    const q = b.closest(".ku-quiz-q");
+    if (b.disabled || q.classList.contains("solved")) return;
+    q.querySelectorAll(".ku-choice").forEach(c => c.setAttribute("aria-pressed", c === b));
+    q.classList.remove("is-wrong");
+    fb1.className = "ku-feedback";
+  });
+  function solveQ(q) {
+    q.classList.remove("is-wrong");
+    q.classList.add("solved");
+    q.querySelectorAll(".ku-choice").forEach(c => {
+      c.disabled = true;
+      c.setAttribute("aria-pressed", c.dataset.ok === "1");
+      c.classList.toggle("correct", c.dataset.ok === "1");
+    });
+  }
+  function solveQuiz1() {
+    qs1.forEach(solveQ);
+    document.getElementById("ch1-check").disabled = true;
+    next1.disabled = false;
+  }
+  document.getElementById("ch1-check").addEventListener("click", () => {
+    const open = qs1.filter(q => !q.classList.contains("solved"));
+    const picked = q => q.querySelector('.ku-choice[aria-pressed="true"]');
+    const empty = open.filter(q => !picked(q));
+    if (empty.length) {
+      fb1.className = "ku-feedback show incorrect";
+      fb1.innerHTML = "<span><strong>Ответь на все вопросы,</strong> потом нажми «Проверить».</span>";
+      return;
+    }
+    const wrong = open.filter(q => picked(q).dataset.ok !== "1");
+    open.filter(q => !wrong.includes(q)).forEach(solveQ);
+    wrong.forEach(q => {
+      const c = picked(q);
+      c.setAttribute("aria-pressed", "false");
+      q.classList.remove("is-wrong"); void q.offsetWidth; q.classList.add("is-wrong");
+    });
+    fb1.className = "ku-feedback show " + (wrong.length ? "incorrect" : "correct");
+    if (wrong.length) {
+      fb1.innerHTML = "<span><strong>Есть ошибки.</strong> Подсвеченные вопросы — ответь на них ещё раз.</span>";
+      wrong[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
+      fb1.innerHTML = "<span><strong>Верно!</strong> Можно переходить к следующему модулю.</span>";
+      solveQuiz1();
+      if (window.KU) KU.progress.markDone("ch1-quiz");
+    }
+  });
+
+  /* — Восстановление прогресса после перезахода — */
+  document.addEventListener("ku:ready", () => {
+    if (!window.KU || !KU.progress.isDone) return;
+    if (KU.progress.isDone("ch1-sauce-card")) { tabs.forEach(t => t.classList.add("done")); updateStatus(true); }
+    if (KU.progress.isDone("ch1-quiz")) { unlockQuiz(); solveQuiz1(); }
+  });
+
+  /* — Таймеры хранения: кольца «заполняются» при открытии вкладки — */
+  const C = 2 * Math.PI * 40;
+  const days = card.querySelector(".timer .days");
+  for (let i = 0; i < 3; i++) {                 // 72 ч = 3 сегмента по суткам
+    days.appendChild(el("circle", {
+      class: "arc", cx: 50, cy: 50, r: 40, "data-len": C / 3 - 3, "data-delay": i * 160,
+      transform: `rotate(${-90 + i * 120} 50 50)`
+    }));
+  }
+  const arcs = [...card.querySelectorAll(".timer .arc")];
+  arcs.forEach(a => {
+    const len = a.dataset.len ? +a.dataset.len : C * +a.dataset.frac;
+    a.dataset.len = len;
+    a.style.strokeDasharray = `${len} ${C}`;
+    a.style.strokeDashoffset = len;
+  });
+  function playTimers() {
+    arcs.forEach(a => {
+      a.style.transition = "none"; a.style.strokeDashoffset = a.dataset.len;
+      void a.getBoundingClientRect();
+      a.style.transition = "";
+      a.style.transitionDelay = (a.dataset.delay || 0) + "ms";
+      a.style.strokeDashoffset = 0;
+    });
+  }
+
+  /* — Спираль соуса: 3 оборота почти на всю булочку, повтор через 2 с — */
+  const spiral = document.getElementById("dose-spiral");
+  let d = "";
+  for (let t = 0; t <= 6 * Math.PI + 0.001; t += 0.1) {
+    const r = 5 + (44 - 5) * t / (6 * Math.PI);
+    d += (d ? " L" : "M") + (60 + r * Math.cos(t)).toFixed(1) + " " + (60 + r * Math.sin(t)).toFixed(1);
+  }
+  spiral.setAttribute("d", d);
+  const dose = document.getElementById("dose");
+  let doseTimer = 0;
+  function playDose() {
+    clearTimeout(doseTimer);
+    dose.style.setProperty("--len", spiral.getTotalLength());
+    dose.classList.remove("play"); void dose.offsetWidth; dose.classList.add("play");
+  }
+  function stopDose() { clearTimeout(doseTimer); }
+  spiral.addEventListener("animationend", () => {
+    if (!document.getElementById("panel-dose").hidden) doseTimer = setTimeout(playDose, 2000);
+  });
+
+  openTab(tabs[0]);
+})();
+</script>
+<script>
+/* ══ 3D-ВЬЮЕР УПАКОВКИ (перенесён из курса «Куриная котлета») ═════════
+   Свой минимальный WebGL без библиотек. Модель — pack3d/<id>.bin
+   (экспорт из Blender: позиции f32, нормали i8, UV u16, материал u8),
+   текстура печати — pack3d/<id>.jpg. Нет WebGL или файл не загрузился —
+   показываем готовый рендер pack3d/<id>-still.jpg. */
+(function () {
+  "use strict";
+  var root = document.getElementById("pack3d");
+  if (!root) return;
+  var canvas = document.getElementById("pack3d-canvas");
+  var still = document.getElementById("pack3d-still");
+  var loadEl = document.getElementById("pack3d-load");
+  var hint = document.getElementById("pack3d-hint");
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var VIEWS = {
+    clamshell: { yaw: 0.70, pitch: 0.42, dist: 4.3, alt: "Кламшелл Воппер Кино" }
+  };
+  var cur = "clamshell", view = {}, models = {}, gl = null, prog = null, loc = {}, broken = false;
+  var dragging = false, auto = !reduce, raf = 0;
+  // Вьюер на экране: страница модуля открыта и холст в окне. Считаем сами при
+  // каждом кадре — в LMS (iframe) IntersectionObserver срабатывал ненадёжно.
+  function onScreen() {
+    if (!canvas.clientWidth) return false;
+    var r = canvas.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || document.documentElement.clientHeight);
+  }
+
+  function fallback(id) {
+    broken = true;
+    canvas.hidden = true; loadEl.hidden = true;
+    still.hidden = false; still.src = "pack3d/" + id + "-still.jpg"; still.alt = VIEWS[id].alt;
+    hint.textContent = "Готовый рендер упаковки: в этом браузере 3D недоступно.";
+  }
+
+  try { gl = canvas.getContext("webgl", { antialias: true }); } catch (e) { gl = null; }
+  if (!gl) { fallback(cur); return; }
+
+  var VS = "attribute vec3 p;attribute vec3 n;attribute vec2 uv;attribute float m;" +
+    "uniform mat4 mvp;varying vec3 vn;varying vec2 vuv;varying float vm;" +
+    "void main(){vn=n;vuv=uv;vm=m;gl_Position=mvp*vec4(p,1.0);}";
+  var FS = "precision mediump float;varying vec3 vn;varying vec2 vuv;varying float vm;" +
+    "uniform sampler2D tex;uniform vec3 board;uniform vec3 edge;" +
+    "void main(){vec3 N=normalize(vn);if(!gl_FrontFacing)N=-N;" +
+    "vec3 c=vm<0.5?texture2D(tex,vuv).rgb:(vm<1.5?board:edge);" +
+    "float l=0.52+0.50*max(dot(N,normalize(vec3(0.45,0.8,0.6))),0.0)" +
+    "+0.16*max(dot(N,normalize(vec3(-0.7,0.2,-0.4))),0.0);" +
+    "gl_FragColor=vec4(min(c*l,vec3(1.0)),1.0);}";
+
+  function sh(type, src) {
+    var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o));
+    return o;
+  }
+  try {
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
+  } catch (e) { fallback(cur); return; }
+  gl.useProgram(prog);
+  ["p", "n", "uv", "m"].forEach(function (a) { loc[a] = gl.getAttribLocation(prog, a); });
+  ["mvp", "tex", "board", "edge"].forEach(function (u) { loc[u] = gl.getUniformLocation(prog, u); });
+  gl.uniform3f(loc.board, 0.967, 0.958, 0.939);   // картон (оборот)
+  gl.uniform3f(loc.edge, 0.763, 0.723, 0.667);    // кромка
+  gl.uniform1i(loc.tex, 0);
+  gl.enable(gl.DEPTH_TEST);
+  var aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+
+  function vbo(bytes) {
+    var b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW); return b;
+  }
+
+  function load(id) {
+    if (models[id]) return Promise.resolve(models[id]);
+    var bin = fetch("pack3d/" + id + ".bin").then(function (r) { if (!r.ok) throw new Error("bin"); return r.arrayBuffer(); });
+    var img = new Promise(function (res, rej) {
+      var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = "pack3d/" + id + ".jpg";
+    });
+    return Promise.all([bin, img]).then(function (r) {
+      var buf = r[0], n = new DataView(buf).getUint32(0, true);
+      var o = 4, pos = new Uint8Array(buf, o, 12 * n); o += 12 * n;
+      var nrm = new Uint8Array(buf, o, 3 * n); o += 3 * n; if (o % 2) o++;
+      var uv = new Uint8Array(buf, o, 4 * n); o += 4 * n;
+      var mat = new Uint8Array(buf, o, n);
+      var t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, r[1]);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT,
+        Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      models[id] = { n: n, pos: vbo(pos), nrm: vbo(nrm), uv: vbo(uv), mat: vbo(mat), tex: t };
+      return models[id];
+    });
+  }
+
+  function attr(b, l, size, type, norm) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.enableVertexAttribArray(l);
+    gl.vertexAttribPointer(l, size, type, norm, 0, 0);
+  }
+
+  function resize() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+    if (w && h && (canvas.width !== w || canvas.height !== h)) { canvas.width = w; canvas.height = h; }
+  }
+
+  // матрица вида-проекции: камера на сфере вокруг модели, ось Y вверх
+  function mvp() {
+    var cy = Math.cos(view.yaw), sy = Math.sin(view.yaw), cp = Math.cos(view.pitch), sp = Math.sin(view.pitch);
+    var e = [cp * sy * view.dist, sp * view.dist, cp * cy * view.dist];
+    var f = [-e[0] / view.dist, -e[1] / view.dist, -e[2] / view.dist];
+    var r = [-f[2], 0, f[0]], rl = Math.hypot(r[0], r[2]) || 1e-6; r = [r[0] / rl, 0, r[2] / rl];
+    var u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    var V = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0,
+      -(r[0] * e[0] + r[2] * e[2]), -(u[0] * e[0] + u[1] * e[1] + u[2] * e[2]), f[0] * e[0] + f[1] * e[1] + f[2] * e[2], 1];
+    var asp = canvas.width / canvas.height, t = 1 / Math.tan(15 * Math.PI / 180), nr = 0.1, fr = 50;
+    var P = [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + nr) / (nr - fr), -1, 0, 0, 2 * fr * nr / (nr - fr), 0];
+    var M = new Float32Array(16);
+    for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
+      var s = 0; for (var k = 0; k < 4; k++) s += P[k * 4 + j] * V[i * 4 + k]; M[i * 4 + j] = s;
+    }
+    return M;
+  }
+
+  function draw() {
+    var m = models[cur]; if (!m || broken) return;
+    resize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(loc.mvp, false, mvp());
+    attr(m.pos, loc.p, 3, gl.FLOAT, false);
+    attr(m.nrm, loc.n, 3, gl.BYTE, true);
+    attr(m.uv, loc.uv, 2, gl.UNSIGNED_SHORT, true);
+    attr(m.mat, loc.m, 1, gl.UNSIGNED_BYTE, false);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, m.tex);
+    gl.drawArrays(gl.TRIANGLES, 0, m.n);
+  }
+
+  function loop() {
+    raf = 0;
+    if (!onScreen()) return;
+    if (auto && !dragging) view.yaw += 0.004;
+    draw();
+    if (auto || dragging) raf = requestAnimationFrame(loop);
+  }
+  function kick() { if (!raf && onScreen()) raf = requestAnimationFrame(loop); }
+
+  function show(id) {
+    cur = id;
+    var v = VIEWS[id]; view = { yaw: v.yaw, pitch: v.pitch, dist: v.dist };
+    loadEl.hidden = !!models[id];
+    load(id).then(function () { if (cur === id) { loadEl.hidden = true; draw(); kick(); } })
+            .catch(function () { fallback(id); });
+  }
+
+  // ── управление: тянуть — вращать, колесо / два пальца — зум ──
+  var pts = {}, last = null, pinch0 = 0, dist0 = 0;
+  function count() { return Object.keys(pts).length; }
+  function spread() { var k = Object.keys(pts); return Math.hypot(pts[k[0]][0] - pts[k[1]][0], pts[k[0]][1] - pts[k[1]][1]); }
+  canvas.addEventListener("pointerdown", function (e) {
+    canvas.setPointerCapture(e.pointerId); pts[e.pointerId] = [e.clientX, e.clientY];
+    dragging = true; auto = false; last = [e.clientX, e.clientY];
+    if (count() === 2) { pinch0 = spread(); dist0 = view.dist; }
+    kick();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!pts[e.pointerId]) return;
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    if (count() === 2 && pinch0) {
+      view.dist = Math.max(2.4, Math.min(7, dist0 * pinch0 / spread()));
+    } else if (last) {
+      view.yaw -= (e.clientX - last[0]) * 0.008;
+      view.pitch = Math.max(-1.2, Math.min(1.35, view.pitch + (e.clientY - last[1]) * 0.008));
+      last = [e.clientX, e.clientY];
+    }
+  });
+  function up(e) {
+    delete pts[e.pointerId]; pinch0 = 0;
+    if (!count()) { dragging = false; last = null; draw(); }
+  }
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("wheel", function (e) {
+    e.preventDefault(); auto = false;
+    view.dist = Math.max(2.4, Math.min(7, view.dist * (e.deltaY > 0 ? 1.08 : 0.926))); draw();
+  }, { passive: false });
+
+  document.getElementById("pack3d-reset").addEventListener("click", function () {
+    var v = VIEWS[cur]; view = { yaw: v.yaw, pitch: v.pitch, dist: v.dist }; auto = !reduce; draw(); kick();
+  });
+
+  // рисуем только пока вьюер на экране; перезапуск — при листании и смене модуля
+  window.addEventListener("scroll", kick, { passive: true });
+  document.addEventListener("ku:page", function () { setTimeout(function () { draw(); kick(); }, 60); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function () { draw(); kick(); }).observe(canvas);
+  }
+  window.addEventListener("resize", draw);
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); fallback(cur); });
+
+  show(cur);
+})();
+</script>
+
+<script>
+/* ══ МОДУЛЬ 4 · ТРЕНАЖЁР: станция сборки Воппер Кино + выбор коробки ════
+   Механика — из игры «Собери Воппер» курса «Воппер Чёрный Ниндзя»: ингредиент
+   тянут или нажимают, можно вставить между слоями, перетащить слой или убрать
+   крестиком; «Проверить» красит неверные слои и даёт разбор; потом — раунд
+   на время. По правкам методиста сборка идёт как на станции: верхняя булочка
+   (срезом вверх) → нижняя булочка → соединить (появляется фото готового сэндвича и состав).
+   Порядок — по раскладке на превью видео блюда (модуль 2), сверху вниз:
+   верхняя булочка, майонез, салат, томат, лук, соус Кимчи, огурцы, котлета,
+   нижняя булочка. */
+(function () {
+  "use strict";
+  var root = document.getElementById("asm");
+  if (!root) return;
+
+  /* ── Рисунки слоёв (вид сбоку, ширина 200). Цвета — классы i-* в kino.css ── */
+  function svg(h, body) { return '<svg viewBox="0 0 200 ' + h + '" aria-hidden="true">' + body + "</svg>"; }
+  function wave(y0, amp, step, x0, x1) {
+    var d = "M" + x0 + " " + y0;
+    for (var x = x0; x < x1; x += step) d += " Q" + (x + step / 2) + " " + (y0 - amp) + " " + Math.min(x + step, x1) + " " + y0;
+    return d;
+  }
+  function spiral(cx, cy, R, k, turns) {          // k — сплющивание по вертикали (вид под углом)
+    var d = "", n = 180, tot = turns * 2 * Math.PI;
+    for (var i = 0; i <= n; i++) {
+      var t = i / n, a = t * tot, r = R * t;
+      d += (i ? " L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * k * Math.sin(a)).toFixed(1);
+    }
+    return d;
+  }
+  var SEEDS = [[48,22,-20],[70,14,10],[96,11,-5],[122,13,15],[146,20,-12],[60,32,25],[88,26,-15],[112,25,8],[136,31,-25],[160,34,12],[38,38,5]];
+  var crownBody =
+    '<path class="i-bun" d="M6 56 C6 22 46 5 100 5 C154 5 194 22 194 56 Z"/>' +
+    SEEDS.map(function (s) { return '<ellipse class="i-seed" cx="' + s[0] + '" cy="' + s[1] + '" rx="3.4" ry="1.6" transform="rotate(' + s[2] + " " + s[0] + " " + s[1] + ')"/>'; }).join("") +
+    '<rect class="i-cut" x="6" y="52" width="188" height="9" rx="4.5"/>';
+  function pickle(p) {
+    var x = p[0], y = p[1], k = p[2];
+    return '<ellipse class="i-pickle" cx="' + x + '" cy="' + y + '" rx="' + 20 * k + '" ry="' + 6 * k + '"/>' +
+           '<ellipse class="i-pickle-in" cx="' + x + '" cy="' + y + '" rx="' + 13 * k + '" ry="' + 3 * k + '"/>';
+  }
+  function mayoDrop(d) {
+    var x = d[0], y = d[1], k = d[2];
+    return '<ellipse class="i-mayo" cx="' + x + '" cy="' + y + '" rx="' + 15 * k + '" ry="' + 7 * k + '"/>' +
+           '<ellipse class="i-mayo-hi" cx="' + (x - 4 * k) + '" cy="' + (y - 2.4 * k) + '" rx="' + 5 * k + '" ry="' + 1.8 * k + '"/>';
+  }
+  var ART = {
+    crown: svg(62, crownBody),
+    crownCut: svg(62, '<g transform="translate(0 62) scale(1 -1)">' + crownBody + "</g>"),   // срезом вверх
+    heel: svg(36, '<path class="i-bun" d="M6 9 H194 V21 Q194 33 178 33 H22 Q6 33 6 21 Z"/><rect class="i-cut" x="6" y="3" width="188" height="9" rx="4.5"/>'),
+    patty: svg(30, '<rect class="i-patty" x="5" y="2" width="190" height="26" rx="13"/>' +
+      '<path class="i-char" d="M28 9 h26 M76 8 h32 M130 9 h28 M44 19 h30 M96 20 h34 M150 19 h22"/>'),
+    // пышный лист: задний тёмный край + передний волнистый, с прожилками
+    lettuce: svg(34, '<path class="i-lettuce-back" d="' + wave(15, 13, 17, -8, 208) + ' L208 27 L-8 27 Z"/>' +
+      '<path class="i-lettuce" d="' + wave(20, 11, 12, -5, 205) + ' L205 27 Q180 33 150 28 Q120 34 92 28 Q60 33 32 28 Q12 33 -5 27 Z"/>' +
+      '<path class="i-lettuce-vein" d="M12 24 Q34 18 56 23 M70 24 Q96 17 122 23 M134 24 Q160 18 188 23" fill="none"/>'),
+    tomato: svg(16, '<rect class="i-tomato" x="8" y="2" width="90" height="12" rx="6"/><rect class="i-tomato" x="102" y="2" width="90" height="12" rx="6"/>' +
+      '<path class="i-tomato-in" d="M24 8 h12 M48 8 h12 M72 8 h12 M118 8 h12 M142 8 h12 M166 8 h12"/>'),
+    // в лотке — 3 капли по вершинам равностороннего треугольника (в перспективе: одна дальняя, две ближние)
+    mayo: svg(42, [[100, 9, 0.86], [65.4, 31, 1], [134.6, 31, 1]].map(mayoDrop).join("")),
+    // на булочке — 3 капли в ряд
+    mayoRow: svg(16, [[50, 8, 1], [100, 8, 1], [150, 8, 1]].map(mayoDrop).join("")),
+    onion: svg(12, [[18,6,-15],[36,8,20],[52,5,5],[70,8,-25],[88,5,15],[104,8,-10],[122,5,25],[138,8,-5],[156,6,18],[174,8,-20]]
+      .map(function (b) { return '<ellipse class="i-onion" cx="' + b[0] + '" cy="' + b[1] + '" rx="7" ry="2.6" transform="rotate(' + b[2] + " " + b[0] + " " + b[1] + ')"/>'; }).join("")),
+    // соус Кимчи — спираль в 3 оборота (как наносят на булочку), в перспективе
+    sauce: svg(32, '<path class="i-kimchi" d="' + spiral(100, 16, 78, 0.17, 3) + '" fill="none"/>'),
+    // в лотке — 4 кружка огурца по углам квадрата (в перспективе: дальняя пара меньше)
+    pickles: svg(38, [[72, 9, 0.86], [128, 9, 0.86], [66, 28, 1], [134, 28, 1]].map(pickle).join("")),
+    // на булочке — 4 кружка в ряд
+    picklesRow: svg(14, [[31, 7, 1], [77, 7, 1], [123, 7, 1], [169, 7, 1]].map(pickle).join(""))
+  };
+
+  /* В сэндвиче ингредиент может выглядеть иначе, чем в лотке */
+  var LAYER_ART = { mayo: "mayoRow", pickles: "picklesRow" };
+
+  /* ── Ингредиенты: подписи — как в «Ниндзя», соус — Кимчи ── */
+  var ING = {
+    mayo:    "Майонез ×3",
+    lettuce: "Салат айсберг",
+    tomato:  "Томат ×2",
+    onion:   "Лук (щепотка)",
+    sauce:   "Соус Кимчи",
+    pickles: "Огурцы ×4",
+    patty:   "Котлета"
+  };
+  /* Доски: что лежит на булочке, снизу вверх (от среза булочки) */
+  var BOARDS = [
+    { bun: "crownCut", bunName: "Булочка Воппер верхняя", ok: ["mayo", "lettuce", "tomato"], name: "верхнюю",
+      instr: "<b>Шаг 1 · Верхняя булочка.</b> Булочка лежит срезом вверх. Положи на неё нужные ингредиенты — по порядку, начиная со среза.",
+      recipe: "На верхнюю булочку: майонез (3 нажатия), салат, 2 ломтика томата." },
+    { bun: "heel", bunName: "Булочка Воппер нижняя", ok: ["patty", "pickles", "sauce", "onion"], name: "нижнюю",
+      instr: "<b>Шаг 2 · Нижняя булочка.</b> Теперь собери нижнюю булочку из оставшихся ингредиентов — снизу вверх.",
+      recipe: "На нижнюю булочку: котлета, 4 огурца, соус Кимчи (14 г в 3 оборота), лук." }
+  ];
+  var WRONG = "<strong>Красным выделены ингредиенты, которые стоят не на своих местах.</strong><br>";
+  var TIME = 45;
+
+  var el = function (id) { return document.getElementById(id); };
+  var station = el("asm-station"), pool = el("asm-pool"), tray = el("asm-tray"), result = el("asm-result");
+  var stacks = [el("asm-stack-0"), el("asm-stack-1")], boards = [el("asm-board-0"), el("asm-board-1")];
+  var st = { step: 0, timed: false, placed: [[], []], order: [], timer: null, left: TIME, busy: false, fresh: null };
+  var gap = null;
+
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function active() { return st.step < 2 ? st.step : -1; }
+  function setFb(ok, html) { var fb = el("fb-asm"); fb.className = "ku-feedback show " + (ok ? "correct" : "incorrect"); fb.innerHTML = '<span class="ku-fb-msg">' + html + "</span>"; }
+  function clearFb() { el("fb-asm").className = "ku-feedback"; }
+  function used(k) { return st.placed[0].indexOf(k) !== -1 || st.placed[1].indexOf(k) !== -1; }
+
+  /* ── Отрисовка ── */
+  function layer(key, opts) {
+    var row = document.createElement("div");
+    row.className = "lay" + (opts.fixed ? " is-fixed" : "") + (st.fresh === key ? " is-new" : "");
+    row.dataset.key = key;
+    var name = opts.name || ING[key];
+    row.innerHTML = '<span class="lay__art">' + ART[opts.art || LAYER_ART[key] || key] + "</span>" +
+      '<span class="lay__tag">' + name + (opts.removable ? '<button type="button" class="lay__x" aria-label="Убрать: ' + name + '"><svg class="ku-ico s"><use href="#i-x"/></svg></button>' : "") + "</span>";
+    if (opts.removable) {
+      row.querySelector(".lay__x").addEventListener("click", function (e) { e.stopPropagation(); remove(opts.board, key); });
+      drag(row, key, opts.board);
+    }
+    return row;
+  }
+  function renderBoard(b) {
+    var s = stacks[b], B = BOARDS[b], on = active() === b;
+    s.textContent = "";
+    s.appendChild(layer(B.bun, { fixed: true, name: B.bunName }));
+    st.placed[b].forEach(function (k) { s.appendChild(layer(k, { removable: on, board: b })); });
+    // подсказка только на пустой булочке: «следующий слой» сбивал бы с толку,
+    // когда слоёв уже достаточно; место вставки при перетаскивании — .asm-gap
+    if (on && !st.busy && !st.placed[b].length) {
+      var slot = document.createElement("div");
+      slot.className = "asm-slot";
+      slot.innerHTML = "<span>Первый слой — сюда</span>";
+      s.appendChild(slot);
+    }
+    boards[b].classList.toggle("is-active", on);
+    boards[b].classList.toggle("is-wait", st.step < b);
+    boards[b].classList.toggle("is-done", st.step > b);
+    boards[b].querySelector(".asm-board__state").innerHTML = st.step > b ? '<svg class="ku-ico s"><use href="#i-check"/></svg> Готово'
+      : on ? "Собираешь" : "Шаг 2";
+  }
+  function renderPool() {
+    pool.textContent = "";
+    st.order.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "asm-ing" + (used(k) ? " is-used" : "");
+      b.dataset.key = k;
+      b.disabled = used(k) || active() === -1 || st.busy;
+      b.innerHTML = '<span class="asm-ing__art">' + ART[k] + "</span><span>" + ING[k] + "</span>";
+      if (!b.disabled) drag(b, k, -1);
+      pool.appendChild(b);
+    });
+  }
+  function render() { renderBoard(0); renderBoard(1); renderPool(); st.fresh = null; }
+
+  function remove(b, key) {
+    var i = st.placed[b].indexOf(key);
+    if (i === -1) return;
+    st.placed[b].splice(i, 1);
+    clearFb(); render();
+  }
+  function place(b, key, idx) {
+    var p = st.placed[b];
+    if (idx == null || idx > p.length) idx = p.length;
+    p.splice(idx, 0, key);
+    st.fresh = key;
+    clearFb(); render();
+    if (st.timed && p.length >= BOARDS[b].ok.length) check();
+  }
+
+  /* ── Перетаскивание клоном (мышь + палец), как в «Ниндзя». Источник — карточка
+     из лотка (from = -1) или слой на доске (from = номер доски). Отпустил над
+     активной доской — слой встаёт между соседями под пальцем; мимо доски —
+     слой возвращается в лоток. Нажатие без движения кладёт наверх стопки. ── */
+  function drag(node, key, from) {
+    var ghost = null, moved = false, sx = 0, sy = 0;
+    node.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button !== 0) return;
+      if (e.target.closest(".lay__x") || st.busy) return;
+      moved = false; sx = e.clientX; sy = e.clientY;
+      try { node.setPointerCapture(e.pointerId); } catch (_) {}
+      document.addEventListener("pointermove", onMove);
+      document.addEventListener("pointerup", onUp);
+      document.addEventListener("pointercancel", onUp);
+    });
+    function onMove(e) {
+      if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+      if (!moved) {
+        moved = true;
+        ghost = document.createElement("div");
+        ghost.className = "asm-ghost";
+        ghost.innerHTML = '<span class="asm-ing__art">' + ART[key] + "</span><span>" + ING[key] + "</span>";
+        document.body.appendChild(ghost);
+        node.classList.add("is-dragging");
+        if (from >= 0) { var i = st.placed[from].indexOf(key); if (i !== -1) { st.placed[from].splice(i, 1); renderBoard(from); } }
+      }
+      ghost.style.left = e.clientX + "px";
+      ghost.style.top = e.clientY + "px";
+      var b = active(), over = b >= 0 && inside(boards[b], e.clientX, e.clientY);
+      boards.forEach(function (x, i) { x.classList.toggle("drag-over", over && i === b); });
+      if (over) showGap(b, indexAt(b, e.clientY)); else hideGap();
+    }
+    function onUp(e) {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      document.removeEventListener("pointercancel", onUp);
+      node.classList.remove("is-dragging");
+      boards.forEach(function (x) { x.classList.remove("drag-over"); });
+      if (ghost) { ghost.remove(); ghost = null; }
+      var b = active();
+      if (!moved) { hideGap(); if (from < 0 && b >= 0 && !used(key)) place(b, key); return; }
+      var over = b >= 0 && inside(boards[b], e.clientX, e.clientY);
+      var idx = over ? indexAt(b, e.clientY) : -1;
+      hideGap();
+      if (over) place(b, key, idx); else render();
+    }
+  }
+  function inside(n, x, y) { var r = n.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
+  // сколько слоёв ниже точки — туда и вставляем (стопка растёт снизу вверх)
+  function indexAt(b, y) {
+    var rows = stacks[b].querySelectorAll(".lay:not(.is-fixed):not(.is-dragging)"), n = 0;
+    rows.forEach(function (r) { var q = r.getBoundingClientRect(); if (q.top + q.height / 2 > y) n++; });
+    return n;
+  }
+  function showGap(b, idx) {
+    if (gap && gap.dataset.b == b && gap.dataset.i == idx) return;
+    hideGap();
+    gap = document.createElement("div");
+    gap.className = "asm-gap"; gap.dataset.b = b; gap.dataset.i = idx;
+    var rows = stacks[b].querySelectorAll(".lay:not(.is-fixed):not(.is-dragging)");
+    var ref = rows[idx] || stacks[b].querySelector(".asm-slot");
+    stacks[b].insertBefore(gap, ref || null);
+  }
+  function hideGap() { if (gap) { gap.remove(); gap = null; } }
+
+  /* ── Проверка доски ── */
+  function check() {
+    var b = active();
+    if (b < 0) return;
+    var B = BOARDS[b], p = st.placed[b], bad = 0;
+    stacks[b].querySelectorAll(".lay:not(.is-fixed)").forEach(function (row, i) {
+      var w = p[i] !== B.ok[i];
+      row.classList.toggle("wrong", w);
+      if (w) bad++;
+    });
+    if (!p.length) { setFb(false, "<strong>Пока пусто.</strong> Перетащи ингредиенты на " + B.name + " булочку или нажми на них."); return; }
+    if (bad) { setFb(false, WRONG + B.recipe); return; }
+    if (p.length < B.ok.length) { setFb(false, "<strong>Пока не всё.</strong> Что ещё кладут на " + B.name + " булочку?"); return; }
+    boards[b].classList.add("is-ok");
+    if (!st.timed) setFb(true, b === 0 ? "<strong>Верно!</strong> Верхняя булочка готова. Теперь — нижняя." : "<strong>Верно!</strong> Нижняя булочка готова. Осталось соединить.");
+    st.busy = true; render();
+    setTimeout(function () {
+      boards[b].classList.remove("is-ok");
+      st.busy = false;
+      if (!st.timed) clearFb();
+      goStep(b + 1);
+      if (st.timed && b === 1) join();
+    }, st.timed ? 450 : 1100);
+  }
+
+  /* ── Соединить: вместо анимации — фото готового сэндвича и состав ── */
+  var RECIPE = [
+    ["bun", "Булочка Воппер верхняя"],
+    ["mayo", "Майонез — 3\u00a0нажатия"],
+    ["lettuce", "Салат 14\u00a0г — 4\u00a0пальца"],
+    ["tomato", "Томат — 2\u00a0ломтика"],
+    ["onion", "Лук 14\u00a0г — 4\u00a0пальца"],
+    ["kimchi", "Соус Кимчи 14\u00a0г — 3\u00a0оборота"],
+    ["pickle", "Маринованный огурец — 4\u00a0шт"],
+    ["patty", "Котлета Воппер"],
+    ["bun", "Булочка Воппер нижняя"]
+  ];
+  function join() {
+    if (st.busy) return;
+    el("asm-join").hidden = true;
+    showResult();
+    joined();
+  }
+  function showResult() {
+    result.innerHTML = '<img class="asm-result__img" src="images/whopper-kino.jpg" alt="Готовый Воппер Кино">' +
+      '<ul class="asm-recipe" aria-label="Состав сверху вниз">' + RECIPE.map(function (r) {
+        return '<li data-k="' + r[0] + '">' + r[1] + "</li>";
+      }).join("") + "</ul>";
+    station.classList.add("is-result");
+    result.hidden = false;
+  }
+  function joined() {
+    markPills();
+    if (st.timed) {
+      clearInterval(st.timer); st.timer = null;
+      var t = el("asm-timer");
+      t.classList.remove("is-hot"); t.classList.add("is-done");
+      t.querySelector("span").textContent = "Готово за 0:" + pad(TIME - st.left);
+      setFb(true, "<strong>Готово, и вовремя!</strong> Сборку Воппер Кино ты знаешь. Теперь выбери упаковку ниже.");
+      finish(false);
+    } else {
+      setFb(true, "<strong>Верный порядок!</strong> Воппер Кино собран: соус Кимчи — между луком и огурцами. Теперь собери его на время.");
+      st.step = 3; markPills();
+      el("asm-instr").innerHTML = "<b>На время.</b> Собери обе булочки ещё раз — за " + TIME + " секунд. Проверка и соединение — автоматически.";
+      el("asm-start").hidden = false;
+      el("asm-timer").hidden = false; resetTimer();
+    }
+  }
+
+  /* ── Шаги, таймер ── */
+  function markPills() {
+    document.querySelectorAll("#asm-rounds .asm-pill").forEach(function (p) {
+      var n = +p.dataset.step;
+      p.classList.toggle("active", n === st.step && !root.classList.contains("is-solved"));
+      p.classList.toggle("done", n < st.step || root.classList.contains("is-solved") || (st.step === 3 && st.timed && n < 3));
+    });
+  }
+  function goStep(n) {
+    st.step = n;
+    if (!st.timed) {
+      el("asm-instr").innerHTML = n < 2 ? BOARDS[n].instr : "<b>Шаг 3 · Соедини.</b> Обе булочки собраны. Нажми «Соединить» — и посмотри на готовый сэндвич.";
+      el("asm-check").hidden = n >= 2;
+      el("asm-reset").hidden = n >= 2;
+      el("asm-join").hidden = n !== 2;
+      tray.hidden = n >= 2;
+    }
+    markPills(); render();
+  }
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function resetTimer() {
+    st.left = TIME;
+    var t = el("asm-timer");
+    t.classList.remove("is-hot", "is-done");
+    t.querySelector("span").textContent = "0:" + pad(TIME);
+  }
+  function fresh() {
+    st.placed = [[], []]; st.order = shuffle(Object.keys(ING));
+    station.classList.remove("is-result"); result.hidden = true; result.textContent = "";
+  }
+  function start() {
+    st.timed = true; fresh(); clearFb(); resetTimer();
+    el("asm-start").hidden = true; el("asm-reset").hidden = false; el("asm-check").hidden = true; tray.hidden = false;
+    el("asm-instr").innerHTML = "<b>На время.</b> Собери верхнюю, потом нижнюю булочку — проверка и соединение автоматически. Время пошло!";
+    st.step = 0; markPills(); st.step = 0; render();
+    document.querySelectorAll("#asm-rounds .asm-pill").forEach(function (p) { p.classList.toggle("active", p.dataset.step === "3"); p.classList.toggle("done", p.dataset.step !== "3"); });
+    clearInterval(st.timer);
+    st.timer = setInterval(function () {
+      st.left--;
+      var t = el("asm-timer");
+      t.querySelector("span").textContent = "0:" + pad(Math.max(0, st.left));
+      t.classList.toggle("is-hot", st.left <= 10);
+      if (st.left <= 0) {
+        clearInterval(st.timer); st.timer = null; st.busy = false;
+        setFb(false, "<strong>Время вышло.</strong> Это тренировка на скорость — нажми «Старт на время» и попробуй ещё раз.");
+        st.step = -1; render();                       // доски замирают
+        el("asm-start").hidden = false; el("asm-reset").hidden = true;
+      }
+    }, 1000);
+  }
+  function reset() {
+    if (st.timed) { start(); return; }
+    st.placed[st.step] = []; st.order = shuffle(Object.keys(ING)); clearFb(); render();
+  }
+
+  /* Задание закрыто (или восстановлено после перезахода) */
+  function finish(restored) {
+    root.classList.add("is-solved");
+    st.step = 4; st.timed = false;
+    if (restored) {
+      st.placed = [BOARDS[0].ok.slice(), BOARDS[1].ok.slice()];
+      showResult();
+      setFb(true, "<strong>Сборка пройдена.</strong> Воппер Кино собран в правильном порядке.");
+    } else if (window.KU) KU.progress.markDone("ch4-assembly");
+    el("asm-instr").innerHTML = "Воппер Кино собран. Сверху вниз: верхняя булочка, майонез, салат, томат, лук, соус Кимчи, огурцы, котлета, нижняя булочка.";
+    ["asm-reset", "asm-check", "asm-join", "asm-start"].forEach(function (id) { el(id).hidden = true; });
+    tray.hidden = true;
+    el("asm-timer").hidden = restored;
+    markPills();
+    window.kinoGate && window.kinoGate();
+  }
+  window.kinoAsmRestore = function () { finish(true); };
+
+  root.addEventListener("dragstart", function (e) { e.preventDefault(); });
+  el("asm-check").addEventListener("click", check);
+  el("asm-reset").addEventListener("click", reset);
+  el("asm-join").addEventListener("click", join);
+  el("asm-start").addEventListener("click", start);
+  fresh();
+  goStep(0);
+})();
+</script>
+
+<script>
+/* ── Задание 2: выбор коробки + «К завершению» ── */
+(function () {
+  const root = document.getElementById("asm");
+  /* — Задание 2: выбор коробки — */
+  const boxes = [...document.querySelectorAll("#boxes .box-card")];
+  const fbBox = document.getElementById("fb-box");
+  function solveBox() {
+    boxes.forEach(b => { b.disabled = true; b.classList.add("is-named"); b.classList.toggle("is-ok", b.dataset.ok === "1"); });
+    fbBox.className = "ku-feedback show correct";
+    fbBox.innerHTML = "<span><strong>Верно!</strong> Воппер Кино упаковывают в кламшелл с новым дизайном.</span>";
+    gate();
+  }
+  boxes.forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.ok === "1") { solveBox(); if (window.KU) KU.progress.markDone("ch4-pack"); return; }
+    b.classList.add("is-named", "is-bad"); b.disabled = true;
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    fbBox.className = "ku-feedback show incorrect";
+    fbBox.innerHTML = "<span><strong>Не тот кламшелл.</strong> Это упаковка для сэндвича «" + b.dataset.name + "». Попробуй ещё раз.</span>";
+  }));
+
+  /* — «К завершению» — после обоих заданий — */
+  window.kinoGate = gate;
+  function gate() {
+    const assembled = root.classList.contains("is-solved");
+    document.getElementById("pick-box").hidden = !assembled;
+    const ready = assembled && boxes.some(b => b.classList.contains("is-ok"));
+    document.getElementById("ch4-next").disabled = !ready;
+    document.getElementById("ch4-hint").hidden = ready;
+    if (assembled && !ready) document.getElementById("ch4-hint").textContent = "Выбери упаковку для готового Воппера Кино.";
+  }
+
+  document.addEventListener("ku:ready", () => {
+    if (!window.KU || !KU.progress.isDone) return;
+    if (KU.progress.isDone("ch4-assembly")) window.kinoAsmRestore();
+    if (KU.progress.isDone("ch4-pack")) solveBox();
+  });
+})();
+</script>
+
+<script>
+/* Видео в модалке: при закрытии перезапускаем iframe, чтобы звук не играл фоном */
+(function () {
+  const ov = document.getElementById("modal-paper");
+  new MutationObserver(() => {
+    if (ov.classList.contains("open")) return;
+    ov.querySelectorAll("iframe").forEach(f => { const src = f.src; f.src = "about:blank"; f.src = src; });
+  }).observe(ov, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "identifier": "ku-whopper-kino",
+  "title": "Воппер Кино",
+  "scorm_id": "ku-whopper-kino",
+  "audience": "bk-base",
+  "direction": "",
+  "image_style": "realism",
+  "_comment": "Метаданные курса для tools/pack.py (см. tools/SCORM.md). identifier = data-ku-course в index.html. identifier и scorm_id после первой загрузки в LMS НЕ менять; курс уже был в LMS — добавить scorm_ids из старого imsmanifest.xml. image_style — стиль всех картинок курса (2d | 3d | realism), см. docs/IMAGES.md."
+}
